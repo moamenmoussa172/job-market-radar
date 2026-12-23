@@ -5,7 +5,7 @@ MNT-Halan,Egypt,Fintech & Payments,mnthalan;mnt-halan;halan
 valU,Egypt,Fintech & Payments,valu
 Khazna,Egypt,Fintech & Payments,
 Thndr,Egypt,Fintech & Payments,
-Telda,Egypt,Fintech & Payments,
+Telda,Egypt,Fintech & Payments,telda;telda.app
 Sympl,Egypt,Fintech & Payments,
 Lucky,Egypt,Fintech & Payments,luckyone;lucky
 PaySky,Egypt,Fintech & Payments,
@@ -31,7 +31,7 @@ Bosta,Egypt,Logistics & Mobility,
 MaxAB,Egypt,E-commerce & Retail,maxab
 Cartona,Egypt,E-commerce & Retail,
 Capiter,Egypt,E-commerce & Retail,
-Nawy,Egypt,Real Estate & PropTech,
+Nawy,Egypt,Real Estate & PropTech,nawy;nawy-real-estate
 Sylndr,Egypt,Logistics & Mobility,
 Brimore,Egypt,E-commerce & Retail,
 Valeo Egypt,Egypt,Automotive & Manufacturing,valeo
@@ -64,7 +64,7 @@ Careem,United Arab Emirates,Logistics & Mobility,
 Tabby,United Arab Emirates,Fintech & Payments,
 Noon,United Arab Emirates,E-commerce & Retail,noon;nooncareers
 Talabat,United Arab Emirates,Food & Delivery,
-Kitopi,United Arab Emirates,Food & Delivery,
+Kitopi,United Arab Emirates,Food & Delivery,kitopi
 Property Finder,United Arab Emirates,Real Estate & PropTech,propertyfinder
 Dubizzle Group,United Arab Emirates,Real Estate & PropTech,dubizzle;dubizzlegroup;bayut
 Anghami,United Arab Emirates,Media & Entertainment,
@@ -147,7 +147,7 @@ ROSHN,Saudi Arabia,Real Estate & PropTech,
 Calo,Saudi Arabia,Food & Delivery,
 Barq,Saudi Arabia,Fintech & Payments,
 Tweeq,Saudi Arabia,Fintech & Payments,
-Rewaa,Saudi Arabia,Software & SaaS,
+Rewaa,Saudi Arabia,Software & SaaS,rewaa;rewaatech
 Qoyod,Saudi Arabia,Software & SaaS,
 Hala,Saudi Arabia,Fintech & Payments,
 Sadad,Saudi Arabia,Fintech & Payments,
@@ -297,7 +297,7 @@ Zain,Kuwait,Telecom,zain;zaingroup
 Alshaya Group,Kuwait,E-commerce & Retail,alshaya;alshayagroup
 Carriage,Kuwait,Food & Delivery,
 Agility,Kuwait,Logistics & Mobility,agility
-Tarabut,Bahrain,Fintech & Payments,tarabut;tarabutgateway
+Tarabut,Bahrain,Fintech & Payments,tarabut;tarabutgateway;tarabut-gateway
 Beyon,Bahrain,Telecom,beyon;batelco
 Bank ABC,Bahrain,Banking & Financial Services,bankabc
 ila Bank,Bahrain,Banking & Financial Services,ilabank
@@ -1199,3 +1199,20 @@ Sanity,Remote,Software & SaaS,sanity
 Strapi,Remote,Software & SaaS,strapi
 Directus,Remote,Software & SaaS,directus
 Cal.com,Remote,Software & SaaS,cal;calcom
+PraxiLabs,Egypt,Education,
+LXT,Egypt,AI & Data,
+Easygenerator,Egypt,Software & SaaS,
+Smartera 3S,Egypt,IT Services & Consulting,smartera
+BlueCloud Technologies,Egypt,IT Services & Consulting,bluecloud
+Infomineo,Egypt,AI & Data,
+Sarj,Saudi Arabia,AI & Data,sarj;sarjai
+Autobia,Saudi Arabia,E-commerce & Retail,
+Wathba,Saudi Arabia,Software & SaaS,
+Gathern,Saudi Arabia,Travel & Hospitality,
+Neoleap,Saudi Arabia,Fintech & Payments,
+Qureos,United Arab Emirates,Software & SaaS,
+Emaratech,United Arab Emirates,IT Services & Consulting,
+Nomod,United Arab Emirates,Fintech & Payments,
+Sparkland,United Arab Emirates,Fintech & Payments,
+Finanshels,United Arab Emirates,Fintech & Payments,
+Eshal AI,United Arab Emirates,AI & Data,eshal;eshalai

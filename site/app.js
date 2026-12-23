@@ -32,7 +32,7 @@
       matchCta: "Add your skills or upload your CV to see how well you match this job.", matchCtaBtn: "Add my skills",
       noSkills: "This posting doesn't list specific skills.", alsoIn: "Also posted in", similarTitle: "Similar jobs",
       fWorkMode: "Work mode", fSalary: "Salary", fLevel: "Level", fRole: "Role", fIndustry: "Industry", fSource: "Source",
-      yourMatch: (a, b) => `You have ${a} of the ${b} skills this job asks for`, longOpenFull: "Open for a while (posted long ago)", matchOf: (a, b) => `You have ${a} of ${b} skills this job asks for`, skillsMatch: "match",
+      yourMatch: (a, b) => `You have ${a} of the ${b} skills this job asks for`, longOpenFull: "Open for a while (posted long ago)", matchOf: (a, b) => `You have ${a} of ${b} skills this job asks for`, fewSkills: (n) => `This job lists only ${n} skill${n === 1 ? "" : "s"}, so the match counts as less`, skillsMatch: "match",
       suggest: "Often asked for these jobs:", removeSkill: (s) => `Remove ${s}`,
       qRemote: "Remote", qVisa: "Visa or relocation", qJunior: "Junior & intern", qPay: "Shows salary",
       qWeek: "Posted this week", qHideNat: "Hide nationals-only",
@@ -233,7 +233,7 @@
       matchCta: "ضيف مهاراتك أو ارفع الـ CV عشان تشوف قد إيه الوظيفة دي مناسبة ليك.", matchCtaBtn: "ضيف مهاراتي",
       noSkills: "الإعلان ده مش مكتوب فيه مهارات محددة.", alsoIn: "منشورة كمان في", similarTitle: "وظايف شبهها",
       fWorkMode: "نوع الشغل", fSalary: "المرتب", fLevel: "المستوى", fRole: "الوظيفة", fIndustry: "المجال", fSource: "المصدر",
-      yourMatch: (a, b) => `عندك ${a} من ${b} مهارات الوظيفة دي طالباها`, longOpenFull: "مفتوحة من زمان (اتنشرت من فترة طويلة)", matchOf: (a, b) => `عندك ${a} من ${b} مهارات الوظيفة دي طالباها`, skillsMatch: "تطابق",
+      yourMatch: (a, b) => `عندك ${a} من ${b} مهارات الوظيفة دي طالباها`, longOpenFull: "مفتوحة من زمان (اتنشرت من فترة طويلة)", matchOf: (a, b) => `عندك ${a} من ${b} مهارات الوظيفة دي طالباها`, fewSkills: (n) => `الوظيفة دي كاتبة ${n} مهارات بس، فالتطابق بيتحسب أقل`, skillsMatch: "تطابق",
       suggest: "مطلوبة كتير في الوظايف دي:", removeSkill: (s) => `شيل ${s}`,
       qRemote: "ريموت", qVisa: "فيزا أو انتقال", qJunior: "جونيور وتدريب", qPay: "فيها مرتب",
       qWeek: "اتنشرت الأسبوع ده", qHideNat: "اخفي اللي للمواطنين بس",
@@ -862,14 +862,12 @@
       const k = g.job.k;
       g.have = mine.size ? k.filter((i) => mine.has(i)).length : 0;
       // a job listing only 1-2 skills is weak evidence: "4 of 5" should rank above "1 of 1"
-      g.match = mine.size && k.length ? g.have / Math.max(k.length, 4) : -1;
+      g.pct = mine.size && k.length ? matchPct(g.have, k.length) : -1;
     }
     const sort = $("sort").value;
     const byNew = (a, b) => (a.job.p < b.job.p ? 1 : a.job.p > b.job.p ? -1 : 0);
-    // best match: jobs in the same match level (strong / good / some / little) are listed newest first,
-    // so a fresh good match comes before an old one that differs by a single skill
-    const band = (g) => (g.match >= 0.75 ? 3 : g.match >= 0.5 ? 2 : g.match >= 0.3 ? 1 : 0);
-    if (sort === "match") out.sort((a, b) => band(b) - band(a) || byNew(a, b) || b.match - a.match);
+    // best match: the match % shown on each job first, then the newest among jobs with the same %
+    if (sort === "match") out.sort((a, b) => b.pct - a.pct || byNew(a, b));
     else if (sort === "pay") out.sort((a, b) => ((b.pay ? b.pay[0] + b.pay[1] : -1) - (a.pay ? a.pay[0] + a.pay[1] : -1)) || byNew(a, b));
     else { out.sort(byNew); return spreadCompanies(out); }
     return out;
@@ -928,10 +926,14 @@
   const companySearch = (j) => "https://www.google.com/search?q=" + encodeURIComponent(`${j.c || ""} careers "${j.t}"`);
   const jobLink = (j) => location.origin + location.pathname + "#job=" + encodeURIComponent(j.id);
   const waLink = (j) => "https://wa.me/?text=" + encodeURIComponent(t("shareText")(j.t, j.c) + "\n" + jobLink(j));
+  // A job that lists only 1-3 skills is weak evidence: its % is counted out of 4, so "1 of 1" is 25%, not 100%.
+  // The ring shows the same % the "Best match" sort uses.
+  function matchPct(have, total) { return total ? Math.round((100 * have) / Math.max(total, 4)) : 0; }
   function matchRing(have, total) {
-    const pct = Math.round((100 * have) / total), r = 17, c = 2 * Math.PI * r;
+    const pct = matchPct(have, total), r = 17, c = 2 * Math.PI * r;
     const tone = pct >= 60 ? "hi" : pct >= 30 ? "mid" : "lo";
-    return `<span class="ring ${tone}" role="img" aria-label="${esc(t("matchOf")(have, total))}" title="${esc(t("matchOf")(have, total))}">
+    const label = t("matchOf")(have, total) + (total < 4 ? ". " + t("fewSkills")(total) : "");
+    return `<span class="ring ${tone}" role="img" aria-label="${esc(label)}" title="${esc(label)}">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}"/>${pct ? `<circle class="val" cx="20" cy="20" r="${r}"
         stroke-dasharray="${((c * pct) / 100).toFixed(1)} ${c.toFixed(1)}"/>` : ""}</svg><b>${pct}%</b></span>`;
   }

@@ -187,12 +187,8 @@ workable,egyptian-banks-company-4,Egyptian Banks Company,Egypt
 workable,arpu-telecommunication-services,ARPU Telecommunication Services,Egypt
 workable,dsquares-loyalty-dmcc,Dsquares,Egypt
 workable,mylo-btech,mylo,Egypt
-workable,ssc-egypt,SSC Egypt,Egypt
 workable,buildinglink,BuildingLink,Egypt
-lever,Bosta,Bosta,Egypt
-lever,Yassir,Yassir,
 breezy,almentor,almentor,Egypt
-breezy,maxab,MaxAB,Egypt
 # Saudi Arabia
 workable,mrsool-3,Mrsool,Saudi Arabia
 workable,lucidya,Lucidya,Saudi Arabia
@@ -247,3 +243,50 @@ amazon,amazon.jobs,Amazon,
 workday,accenture.wd103/AccentureCareers,Accenture,
 workday,qualcomm.wd5/External,Qualcomm,
 workday,sec.wd3/Samsung_Careers,Samsung,
+# Nov 23 2026: Egypt & Gulf employers found on their hiring platforms (update 100; dead ones removed in 101)
+workable,integrant,Integrant,Egypt
+workable,finaira,Finaira,Egypt
+workable,infomineo,Infomineo,Egypt
+workable,rubikal,Rubikal,Egypt
+workable,nowlun,Nowlun,Egypt
+workable,nawy-real-estate,Nawy,Egypt
+workable,khayira-holding-company-1,Khayira Holding,Egypt
+lever,klivvr,Klivvr,Egypt
+greenhouse,implicit,Implicit,Egypt
+greenhouse,alxafrica,ALX Africa,Egypt
+greenhouse,mendelaiforapplications,Mendel,Egypt
+greenhouse,planradar,PlanRadar,
+recruitee,siwaresystems,Si-Ware Systems,Egypt
+recruitee,trimetis,Trimetis,Egypt
+workable,foodics,Foodics,Saudi Arabia
+workable,gathern,Gathern,Saudi Arabia
+lever,soum,Soum,Saudi Arabia
+lever,rewaatech,Rewaa,Saudi Arabia
+greenhouse,brkz,BRKZ,Saudi Arabia
+greenhouse,sanabilventurestudio,Sanabil Venture Studio,Saudi Arabia
+recruitee,unifonic,Unifonic,Saudi Arabia
+successfactors,careers.geidea.net,Geidea,Saudi Arabia
+workable,flapkap,FlapKap,United Arab Emirates
+workable,gsstech-group,GSSTech Group,United Arab Emirates
+workable,kitopi,Kitopi,United Arab Emirates
+lever,infinitepl,Infinite PL,United Arab Emirates
+greenhouse,huspy,Huspy,United Arab Emirates
+greenhouse,fxpro,FxPro,
+greenhouse,currenciesdirect,Currencies Direct,
+workable,tarabut-gateway,Tarabut,Bahrain
+greenhouse,canonicaljobs,Canonical,
+greenhouse,devrev,DevRev,
+lever,dlocal,dLocal,
+# Dec 23 2026: Gulf employers found on their hiring platforms (each page seen with live jobs)
+successfactors,jobs.g42.ai,G42,United Arab Emirates
+successfactors,careers.enec.ae,ENEC,United Arab Emirates
+greenhouse,ai71jobs,AI71,United Arab Emirates
+lever,sarwa,Sarwa,United Arab Emirates
+workable,bbgc,BBGC,United Arab Emirates
+workable,webook,webook.com,Saudi Arabia
+workable,atheer-act,Atheer ACT,Saudi Arabia
+workable,ananinja,Ninja,Saudi Arabia
+workable,qiddiya-investment-company-1,Qiddiya,Saudi Arabia
+workable,jodayn-1,JODAYN,Saudi Arabia
+recruitee,rwg,RWG,Oman
+lever,matillion,Matillion,

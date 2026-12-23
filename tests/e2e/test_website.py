@@ -1366,7 +1366,7 @@ def test_job_links_to_company_page(page, data):
     assert has == 0 or False, "no job with a company page among the first 10"
 
 
-def test_best_match_lists_newest_first_within_each_match_level(page, data):
+def test_best_match_sorts_by_match_then_newest(page, data):
     pg = page()
     p = pg.open()
     p.evaluate("""(() => { localStorage.setItem('jr_mySkills', JSON.stringify(['SQL', 'Python', 'Spark', 'Airflow']));})()""")
@@ -1378,14 +1378,18 @@ def test_best_match_lists_newest_first_within_each_match_level(page, data):
       const meta = await (await fetch('data/meta.json')).json();
       const all = [...await (await fetch('data/jobs.json')).json(), ...await (await fetch('data/jobs-more.json')).json()];
       const idx = new Set(['SQL','Python','Spark','Airflow'].map((s) => meta.skills.indexOf(s)));
-      return [...document.querySelectorAll('#jobList > li.job')].slice(0, 40).map((li) => {
+      return [...document.querySelectorAll('#jobList > li.job')].slice(0, 60).map((li) => {
         const j = all.find((x) => x.id === li.dataset.jid);
-        const have = j.k.filter((k) => idx.has(k)).length, m = j.k.length ? have / Math.max(j.k.length, 4) : -1;
-        return [m >= 0.75 ? 3 : m >= 0.5 ? 2 : m >= 0.3 ? 1 : 0, j.p];
+        const have = j.k.filter((k) => idx.has(k)).length;
+        const pct = j.k.length ? Math.round(100 * have / Math.max(j.k.length, 4)) : -1;
+        const ring = li.querySelector('.ring b');
+        return [pct, j.p, ring ? parseInt(ring.textContent) : -1];
       }); })()""")
     assert rows
-    for (b1, p1), (b2, p2) in zip(rows, rows[1:]):
-        assert b1 > b2 or (b1 == b2 and p1 >= p2), (b1, p1, b2, p2)
+    for pct, _, shown in rows:
+        assert pct == shown, (pct, shown)  # the ring shows the same % the sort uses
+    for (m1, p1, _), (m2, p2, _) in zip(rows, rows[1:]):
+        assert m1 > m2 or (m1 == m2 and p1 >= p2), (m1, p1, m2, p2)  # match first, then newest
     no_errors(pg)
 
 
